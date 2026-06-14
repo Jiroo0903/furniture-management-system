@@ -1,0 +1,18 @@
+appId: com.simidi.product-query
+productName: 斯米帝成品资料查询程序
+directories: { buildResources: resources, output: dist }
+files: ['!**/.vscode/*', '!src/*', '!electron.vite.config.*']
+win:
+  target: [nsis]
+  signAndEditExecutable: false
+nsis:
+  artifactName: 斯米帝成品资料查询程序-Setup-${version}.${ext}
+  shortcutName: ${productName}
+  createDesktopShortcut: always
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  language: 2052
+publish:
+  provider: generic
+  url: http://192.168.1.240:8765/updates
+  channel: latest

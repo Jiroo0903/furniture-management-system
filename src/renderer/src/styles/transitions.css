@@ -1,0 +1,139 @@
+/* ============================================================
+   过渡动效系统
+   约束：物理贝塞尔 | 150-280ms窗口 | 非对称进出 | 单焦点
+   ============================================================ */
+
+/* ── 页面切换：淡入淡出, 250ms入/200ms出 ── */
+.page-enter-active {
+  transition: opacity var(--motion-slow) var(--ease-standard);
+}
+.page-leave-active {
+  transition: opacity var(--motion-normal) var(--ease-exit);
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+/* ── 弹窗：缩放入场(spring)/加速退场, 200ms/150ms ── */
+.dialog-enter-active {
+  transition:
+    opacity    var(--motion-normal) var(--ease-enter),
+    transform  var(--motion-normal) var(--ease-spring);
+}
+.dialog-leave-active {
+  transition:
+    opacity    var(--motion-fast) var(--ease-exit),
+    transform  var(--motion-fast) var(--ease-exit);
+}
+.dialog-enter-from {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+}
+.dialog-leave-to {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+}
+
+/* ── 淡入淡出：200ms入/150ms出 ── */
+.fade-enter-active {
+  transition: opacity var(--motion-normal) var(--ease-standard);
+}
+.fade-leave-active {
+  transition: opacity var(--motion-fast) var(--ease-exit);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ── 下滑入：200ms入/150ms出 ── */
+.slide-down-enter-active {
+  transition:
+    opacity   var(--motion-normal) var(--ease-enter),
+    transform var(--motion-normal) var(--ease-enter);
+}
+.slide-down-leave-active {
+  transition:
+    opacity   var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit);
+}
+.slide-down-enter-from {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* ── 上滑入：200ms入/150ms出 ── */
+.slide-up-enter-active {
+  transition:
+    opacity   var(--motion-normal) var(--ease-enter),
+    transform var(--motion-normal) var(--ease-enter);
+}
+.slide-up-leave-active {
+  transition:
+    opacity   var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit);
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ── 侧滑：200ms入/150ms出 ── */
+.slide-enter-active {
+  transition:
+    opacity   var(--motion-normal) var(--ease-enter),
+    transform var(--motion-normal) var(--ease-enter);
+}
+.slide-leave-active {
+  transition:
+    opacity   var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit);
+}
+.slide-enter-from {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+.slide-leave-to {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+/* ── 列表交错入场（配合 JS staggered delay） ── */
+.list-item-enter-active {
+  transition:
+    opacity   var(--motion-normal) var(--ease-enter),
+    transform var(--motion-normal) var(--ease-enter);
+}
+.list-item-leave-active {
+  transition:
+    opacity   var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit);
+}
+.list-item-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.list-item-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ── 低配设备关闭动效 ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "composite": true, "module": "ESNext", "moduleResolution": "bundler",
+    "target": "ESNext", "lib": ["ESNext", "DOM"], "outDir": "./out", "rootDir": ".",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "resolveJsonModule": true, "jsx": "preserve",
+    "baseUrl": ".", "paths": { "@/*": ["src/renderer/src/*"] }
+  },
+  "include": ["src/renderer/src/**/*.ts", "src/renderer/src/**/*.vue", "src/preload/index.d.ts"]
+}
